@@ -420,7 +420,7 @@ function SalesPage({ offer, isDownsell, onNo }: { offer: Offer; isDownsell: bool
 }
 
 function ThankYou() {
-  return <main className="thank-you"><div className="thank-card"><div className="success-icon"><Check size={30} /></div><p className="section-kicker">Etapa concluída</p><h1>Obrigado por sua decisão</h1><p>O fluxo de ofertas foi encerrado. Use o material adquirido com calma, responsabilidade e respeito aos limites de todas as pessoas envolvidas.</p><div className="trust-row"><span><ShieldCheck size={16} /> Compra segura</span><span><Check size={16} /> Acesso digital</span></div></div></main>;
+  return <main className="thank-you"><div className="thank-card"><div className="success-icon"><Check size={30} /></div><p className="section-kicker">Etapa concluída</p><h1>Obrigado por sua decisão</h1><p>O fluxo de ofertas foi encerrado. O acesso já foi enviado ao seu email! Use o material adquirido com calma, responsabilidade e respeito aos limites de todas as pessoas envolvidas.</p><div className="trust-row"><span><ShieldCheck size={16} /> Compra segura</span><span><Check size={16} /> Acesso digital</span></div></div></main>;
 }
 
 export default App;
