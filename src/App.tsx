@@ -215,232 +215,213 @@
 
 
 
-import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
-import Oto1 from './screens/Oto1';
-import Downsell1 from './screens/Downsell1';
-import Oto2 from './screens/Oto2';
-import Downsell2 from './screens/Downsell2';
+import { useEffect, useMemo, useState } from 'react';
+import {
+  ArrowRight,
+  Check,
+  ChevronDown,
+  LockKeyhole,
+  ShieldCheck,
+  Sparkles,
+  WalletCards,
+} from 'lucide-react';
 
-import Oto3 from './screens/Oto3';
-import Downsell3 from './screens/Downsell3';
-
-
-import Oto4 from './screens/Oto4';
-import Downsell4 from './screens/Downsell4';
-
-
-import Oto5 from './screens/Oto5';
-import Downsell5 from './screens/Downsell5';
-
-
-import Obrigado from './screens/Obrigado';
-import { useReveal } from './useReveal';
-
-export const CHECKOUT_URLS: Record<string, string> = {
+const CHECKOUT_URLS: Record<string, string> = {
   oto1: 'https://pay.cakto.com.br/37siaqe_990735',
   downsell1: 'https://pay.cakto.com.br/ifchiiy_990744',
   oto2: 'https://pay.cakto.com.br/jfzddfv_990802',
   downsell2: 'https://pay.cakto.com.br/3bvh7xe_990984',
   oto3: 'https://pay.cakto.com.br/5hkuuue_991210',
   downsell3: 'https://pay.cakto.com.br/343v2he_991220',
-
-
   oto4: 'https://pay.cakto.com.br/34zz6sr_1009352',
   downsell4: 'https://pay.cakto.com.br/39xah76_1009370',
-
   oto5: 'https://pay.cakto.com.br/3aaez55_1009405',
   downsell5: 'https://pay.cakto.com.br/7dn7ovh_1009416',
-  
 };
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
+type Offer = {
+  id: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  price: string;
+  anchor: string;
+  installment?: string;
+  next: string;
+  product: string;
+  items: string[];
+  why: string;
+  downPrice?: string;
+};
+
+const offers: Record<string, Offer> = {
+  oto1: {
+    id: 'oto1', eyebrow: 'Complemento recomendado', title: 'Transforme o treino em uma prática fácil de manter',
+    subtitle: 'Você já tem o método. Este complemento adiciona áudios curtos para encaixar a prática na sua rotina, sem precisar reler o material todos os dias.',
+    price: 'R$ 47', anchor: 'R$ 97', next: 'downsell1', product: 'Áudios de Ativação',
+    items: ['Áudio principal para sua rotina diária', 'Versão noturna para momentos de desaceleração', 'Versão curta para ouvir antes de um compromisso'],
+    why: 'O material principal explica o que fazer. Os áudios ajudam você a repetir a prática com menos fricção e mais consistência.', downPrice: 'R$ 27',
+  },
+  downsell1: {
+    id: 'downsell1', eyebrow: 'Opção essencial', title: 'Prefere começar com o essencial?',
+    subtitle: 'Sem os complementos: apenas o áudio principal para você experimentar a rotina com um investimento menor.',
+    price: 'R$ 27', anchor: 'R$ 47', next: 'oto2', product: 'Áudio de Ativação — Essencial',
+    items: ['Áudio principal de 9 minutos', 'Acesso digital imediato', 'Uso simples, no seu próprio ritmo'],
+    why: 'Uma alternativa mais enxuta para quem quer testar a prática antes de escolher o pacote completo.',
+  },
+  oto2: {
+    id: 'oto2', eyebrow: 'Próximo passo opcional', title: 'Aprofunde sua prática de presença e autoconfiança',
+    subtitle: 'Uma experiência avançada para quem quer explorar uma rotina mais intensa de foco, presença e expressão pessoal.',
+    price: 'R$ 97', anchor: 'R$ 197', next: 'downsell2', product: 'Experiência Avançada de Presença',
+    items: ['Áudio avançado de prática guiada', 'Versão estendida para sessões mais longas', 'Guia digital de uso responsável'],
+    why: 'Depois de conhecer o método básico, uma prática guiada pode ajudar você a manter o foco e transformar intenção em hábito.', downPrice: 'R$ 67',
+  },
+  downsell2: {
+    id: 'downsell2', eyebrow: 'Versão enxuta', title: 'Leve apenas a prática avançada principal',
+    subtitle: 'Você não precisa escolher o pacote completo agora. Comece pelo áudio principal e avance quando fizer sentido para você.',
+    price: 'R$ 67', anchor: 'R$ 97', installment: 'ou 3x de R$ 23,80', next: 'oto3', product: 'Prática Avançada — Essencial',
+    items: ['Áudio principal de 7 minutos', 'Acesso imediato e vitalício', 'Material digital para acompanhar a prática'],
+    why: 'Uma opção menor para preservar o núcleo da experiência sem adicionar conteúdos extras.',
+  },
+  oto3: {
+    id: 'oto3', eyebrow: 'Pacote completo', title: 'Organize tudo em um único caminho de prática',
+    subtitle: 'Se você quer reunir as experiências anteriores e seguir uma sequência organizada, este pacote simplifica sua jornada.',
+    price: 'R$ 197', anchor: 'R$ 891', installment: 'ou 12x de R$ 19,70', next: 'downsell3', product: 'Arsenal de Práticas — Completo',
+    items: ['Conteúdos das duas experiências anteriores', 'Prática de presença e expressão pessoal', 'Guia de 7 dias para organizar a rotina', 'Dois materiais complementares exclusivos'],
+    why: 'O valor aqui está na organização: menos procura, menos dúvida sobre a ordem e um caminho claro para aplicar o que você já comprou.', downPrice: 'R$ 147',
+  },
+  downsell3: {
+    id: 'downsell3', eyebrow: 'Pacote essencial', title: 'Leve os três conteúdos principais, sem extras',
+    subtitle: 'Uma versão mais direta para quem quer o núcleo das práticas e prefere deixar os materiais complementares para depois.',
+    price: 'R$ 147', anchor: 'R$ 197', installment: 'ou 12x de R$ 14,70', next: 'oto4', product: 'Arsenal de Práticas — Essencial',
+    items: ['Três conteúdos principais', 'Acesso imediato e vitalício', 'Aplicação no seu próprio ritmo'],
+    why: 'Você fica com o conteúdo central, sem pagar pelos complementos que talvez não queira agora.',
+  },
+  oto4: {
+    id: 'oto4', eyebrow: 'Aplicação prática', title: 'Saiba o que fazer quando surgir uma oportunidade real',
+    subtitle: 'Um guia de comunicação, leitura de contexto e respeito aos limites para transformar confiança em conversas melhores.',
+    price: 'R$ 97', anchor: 'R$ 317', installment: 'ou 12x de R$ 10,02', next: 'downsell4', product: 'Mapa da Conversa',
+    items: ['Sequência para iniciar conversas com naturalidade', 'Como perceber interesse e falta de interesse', 'Como conduzir a conversa sem pressionar', 'Guia de situações sociais comuns'],
+    why: 'O método principal trabalha sua preparação. Este material ajuda a agir com clareza, respeito e segurança quando a situação acontece.', downPrice: 'R$ 47',
+  },
+  downsell4: {
+    id: 'downsell4', eyebrow: 'Núcleo da aplicação', title: 'Comece pelo guia principal de conversas',
+    subtitle: 'A versão essencial reúne os passos centrais para você conversar melhor, respeitar sinais e evitar ficar sem saber como agir.',
+    price: 'R$ 47', anchor: 'R$ 197', next: 'oto5', product: 'Mapa da Conversa — Essencial',
+    items: ['Guia principal de aplicação', 'Exemplos de situações reais', 'Acesso imediato e vitalício'],
+    why: 'Uma escolha objetiva para quem quer praticar apenas o fundamento antes de investir nos complementos.',
+  },
+  oto5: {
+    id: 'oto5', eyebrow: 'Último complemento', title: 'Leve confiança e comunicação para encontros reais',
+    subtitle: 'Um material educativo sobre presença, comunicação íntima, consentimento e atenção ao outro — sem promessas irreais.',
+    price: 'R$ 147', anchor: 'R$ 497', installment: 'ou 12x de R$ 15,19', next: 'downsell5', product: 'Protocolo de Conexão Íntima',
+    items: ['Comunicação antes, durante e depois do encontro', 'Como perguntar, ouvir e ajustar o ritmo', 'Práticas para lidar com ansiedade', 'Guia de consentimento e limites claros'],
+    why: 'A melhor experiência não depende de performance: depende de presença, comunicação e respeito mútuo.', downPrice: 'R$ 67',
+  },
+  downsell5: {
+    id: 'downsell5', eyebrow: 'Versão essencial', title: 'Leve somente o guia principal de conexão',
+    subtitle: 'Uma opção menor para começar com comunicação e presença, sem os materiais adicionais do pacote completo.',
+    price: 'R$ 67', anchor: 'R$ 297', installment: 'ou 12x de R$ 6,92', next: 'obrigado', product: 'Protocolo de Conexão — Essencial',
+    items: ['Guia principal de comunicação', 'Exercícios simples de presença', 'Acesso imediato e vitalício'],
+    why: 'Você começa pelo conteúdo central e decide depois se precisa de algo além dele.',
+  },
+};
+
+function getStep() {
+  const path = window.location.pathname.replace(/^\//, '');
+  return offers[path] ? path : 'oto1';
+}
+
+function App() {
+  const [step, setStep] = useState(getStep);
+  const offer = offers[step];
+
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  return null;
+    const onPopState = () => setStep(getStep());
+    window.addEventListener('popstate', onPopState);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [step]);
+
+  const isDownsell = step.startsWith('downsell');
+  const isThankYou = step === 'obrigado';
+
+  if (isThankYou) return <ThankYou />;
+
+  const goNext = () => {
+    window.history.pushState({}, '', `/${offer.next}`);
+    setStep(offer.next);
+  };
+
+  return <SalesPage offer={offer} isDownsell={isDownsell} onNo={goNext} />;
 }
 
-function RoutedScreen({
-  step,
-  children,
-}: {
-  step: string;
-  children: React.ReactNode;
-}) {
-  useReveal(step);
-  return <div className="grain min-h-screen overflow-x-hidden bg-ink-900 text-cream">{children}</div>;
-}
+function SalesPage({ offer, isDownsell, onNo }: { offer: Offer; isDownsell: boolean; onNo: () => void }) {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const checkoutUrl = CHECKOUT_URLS[offer.id];
+  const faq = useMemo(() => [
+    ['O que acontece depois da compra?', 'Você retorna ao fluxo de acesso configurado no checkout. O conteúdo é digital e a liberação depende da confirmação do pagamento.'],
+    ['Posso pagar por Pix?', 'Sim. O checkout informa as formas de pagamento disponíveis, incluindo Pix quando habilitado para esta oferta.'],
+    ['Isso substitui terapia ou acompanhamento profissional?', 'Não. Este é um material educacional. Se você estiver lidando com sofrimento intenso, ansiedade persistente ou dificuldades relacionais importantes, procure um profissional qualificado.'],
+    ['E se eu mudar de ideia?', 'A política de garantia apresentada na oferta principal se aplica conforme as condições informadas no checkout. Leia os termos antes de concluir.'],
+  ], []);
 
-function Oto1Route() {
-  const navigate = useNavigate();
   return (
-    <RoutedScreen step="oto1">
-      <Oto1
-        checkoutUrl={CHECKOUT_URLS.oto1}
-        onNo={() => navigate('/downsell1')}
-      />
-    </RoutedScreen>
+    <main>
+      <div className="notice"><LockKeyhole size={15} /> Compra anterior identificada · esta é uma oferta complementar, opcional</div>
+      <header className="hero">
+        <div className="hero-glow" />
+        <div className="container hero-inner">
+          <div className="eyebrow"><Sparkles size={15} /> {offer.eyebrow}</div>
+          <p className="step-label">Você já concluiu a etapa anterior</p>
+          <h1>{offer.title}</h1>
+          <p className="hero-copy">{offer.subtitle}</p>
+          <div className="trust-row"><span><ShieldCheck size={16} /> Compra segura</span><span><WalletCards size={16} /> Pix disponível no checkout</span><span><Check size={16} /> Acesso digital</span></div>
+          <a className="hero-button" href={checkoutUrl}>Adicionar por {offer.price} <ArrowRight size={19} /></a>
+          <p className="hero-note">Você verá o resumo completo antes de confirmar o pagamento.</p>
+        </div>
+      </header>
+
+      <section className="container content-grid">
+        <div className="story">
+          <p className="section-kicker">Uma escolha simples, sem pressão</p>
+          <h2>Por que este complemento pode fazer sentido para você</h2>
+          <p>Você não precisa comprar nada além do que já escolheu. Este material existe para resolver uma etapa específica: <strong>{offer.why}</strong></p>
+          <p>Se isso resolve o que você procura agora, adicione ao pedido e confira tudo no checkout. Se não for para você, basta seguir para a próxima etapa — sua compra anterior continua válida.</p>
+
+          <div className="benefits">
+            {offer.items.map((item) => <div className="benefit" key={item}><span><Check size={16} /></span><p>{item}</p></div>)}
+          </div>
+
+          <div className="ethics-card"><ShieldCheck size={22} /><div><strong>Uma decisão consciente converte melhor</strong><p>Leia os detalhes, escolha apenas se houver utilidade real para você e respeite os limites da outra pessoa em qualquer aplicação prática.</p></div></div>
+        </div>
+
+        <aside className="offer-card">
+          <div className="offer-top"><span>{isDownsell ? 'Oferta essencial' : 'Adicionar ao meu pedido'}</span><span className="one-time">Acesso imediato</span></div>
+          <h2>{offer.product}</h2>
+          <div className="price-line"><span className="price">{offer.price}</span><span className="anchor">{offer.anchor}</span></div>
+          {offer.installment && <p className="installment">{offer.installment}</p>}
+          <p className="payment-note">Pagamento único · Pix, cartão e outras opções no checkout</p>
+          <a className="primary-button" href={checkoutUrl}>Sim, adicionar por {offer.price} <ArrowRight size={20} /></a>
+          <button className="secondary-button" onClick={onNo}>{isDownsell ? 'Não, seguir sem este complemento' : 'Agora não, quero continuar'} <ArrowRight size={16} /></button>
+          <div className="safe-note"><LockKeyhole size={15} /> Você só será cobrado se concluir o pagamento no checkout.</div>
+        </aside>
+      </section>
+
+      <section className="container faq-section">
+        <p className="section-kicker">Dúvidas rápidas</p>
+        <h2>Antes de decidir</h2>
+        <div className="faq-list">{faq.map(([q, a], index) => <div className="faq-item" key={q}><button onClick={() => setOpenFaq(openFaq === index ? null : index)}><span>{q}</span><ChevronDown size={19} className={openFaq === index ? 'rotated' : ''} /></button>{openFaq === index && <p>{a}</p>}</div>)}</div>
+      </section>
+
+      <footer><div className="container footer-inner"><span>O Código da Aura Predadora</span><span>Material educacional digital · Resultados variam conforme aplicação individual</span></div></footer>
+    </main>
   );
 }
 
-function Downsell1Route() {
-  const navigate = useNavigate();
-  return (
-    <RoutedScreen step="downsell1">
-      <Downsell1
-        checkoutUrl={CHECKOUT_URLS.downsell1}
-        onNo={() => navigate('/oto2')}
-      />
-    </RoutedScreen>
-  );
+function ThankYou() {
+  return <main className="thank-you"><div className="thank-card"><div className="success-icon"><Check size={30} /></div><p className="section-kicker">Etapa concluída</p><h1>Obrigado por sua decisão</h1><p>O fluxo de ofertas foi encerrado. Use o material adquirido com calma, responsabilidade e respeito aos limites de todas as pessoas envolvidas.</p><div className="trust-row"><span><ShieldCheck size={16} /> Compra segura</span><span><Check size={16} /> Acesso digital</span></div></div></main>;
 }
 
-function Oto2Route() {
-  const navigate = useNavigate();
-  return (
-    <RoutedScreen step="oto2">
-      <Oto2
-        checkoutUrl={CHECKOUT_URLS.oto2}
-        onNo={() => navigate('/downsell2')}
-      />
-    </RoutedScreen>
-  );
-}
+export default App;
 
-function Downsell2Route() {
-  const navigate = useNavigate();
-  return (
-    <RoutedScreen step="downsell2">
-      <Downsell2
-        checkoutUrl={CHECKOUT_URLS.downsell2}
-        onNo={() => navigate('/oto3')}
-      />
-    </RoutedScreen>
-  );
-}
-
-function Oto3Route() {
-  const navigate = useNavigate();
-  return (
-    <RoutedScreen step="oto3">
-      <Oto3
-        checkoutUrl={CHECKOUT_URLS.oto3}
-        onNo={() => navigate('/downsell3')}
-      />
-    </RoutedScreen>
-  );
-}
-
-function Downsell3Route() {
-  const navigate = useNavigate();
-  return (
-    <RoutedScreen step="downsell3">
-      <Downsell3
-        checkoutUrl={CHECKOUT_URLS.downsell3}
-        onNo={() => navigate('/oto4')}
-      />
-    </RoutedScreen>
-  );
-}
-
-
-
-
-
-
-
-function Oto4Route() {
-  const navigate = useNavigate();
-  return (
-    <RoutedScreen step="oto4">
-      <Oto4
-        checkoutUrl={CHECKOUT_URLS.oto4}
-        onNo={() => navigate('/downsell4')}
-      />
-    </RoutedScreen>
-  );
-}
-
-function Downsell4Route() {
-  const navigate = useNavigate();
-  return (
-    <RoutedScreen step="downsell4">
-      <Downsell4
-        checkoutUrl={CHECKOUT_URLS.downsell4}
-        onNo={() => navigate('/oto5')}
-      />
-    </RoutedScreen>
-  );
-}
-
-
-
-
-
-
-
-function Oto5Route() {
-  const navigate = useNavigate();
-  return (
-    <RoutedScreen step="oto5">
-      <Oto5
-        checkoutUrl={CHECKOUT_URLS.oto5}
-        onNo={() => navigate('/downsell5')}
-      />
-    </RoutedScreen>
-  );
-}
-
-function Downsell5Route() {
-  const navigate = useNavigate();
-  return (
-    <RoutedScreen step="downsell5">
-      <Downsell5
-        checkoutUrl={CHECKOUT_URLS.downsell5}
-        onNo={() => navigate('/obrigado')}
-      />
-    </RoutedScreen>
-  );
-}
-
-
-
-
-function ObrigadoRoute() {
-  return (
-    <RoutedScreen step="obrigado">
-      <Obrigado />
-    </RoutedScreen>
-  );
-}
-
-export default function App() {
-  return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<Oto1Route />} />
-        <Route path="/oto1" element={<Oto1Route />} />
-        <Route path="/downsell1" element={<Downsell1Route />} />
-        <Route path="/oto2" element={<Oto2Route />} />
-        <Route path="/downsell2" element={<Downsell2Route />} />
-        <Route path="/oto3" element={<Oto3Route />} />
-        <Route path="/downsell3" element={<Downsell3Route />} />
-
-
-        <Route path="/oto4" element={<Oto4Route />} />
-        <Route path="/downsell4" element={<Downsell4Route />} />
-
-
-        <Route path="/oto5" element={<Oto5Route />} />
-        <Route path="/downsell5" element={<Downsell5Route />} />
-        
-        
-        <Route path="/obrigado" element={<ObrigadoRoute />} />
-        <Route path="*" element={<Oto1Route />} />
-      </Routes>
-    </BrowserRouter>
-  );
-}
