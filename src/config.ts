@@ -10,7 +10,7 @@ export const CHECKOUT_URLS = {
   upsell1: 'https://pay.cakto.com.br/e2i5zvy_1401781', // Oferta R$ 67  -> link de checkout do Acelerador 72h
   downsell1: 'https://pay.cakto.com.br/hagw5nz_1401807', // Oferta R$ 29  -> link de checkout do Atalho de 72h
   upsell2: 'https://pay.cakto.com.br/sc7nrvf_1401814', // Oferta R$ 97  -> link de checkout do Protocolo Presença Selada
-  downsell2: '', // Oferta R$ 47  -> link de checkout do Arsenal de Conversa
+  downsell2: 'https://pay.cakto.com.br/5fg5hni_1401821', // Oferta R$ 47  -> link de checkout do Arsenal de Conversa
 };
 
 export const MEMBER_AREA_URL = ''; // Área de membros (usada na recusa do downsell 2)
