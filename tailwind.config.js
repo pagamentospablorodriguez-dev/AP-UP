@@ -5,22 +5,32 @@ export default {
     extend: {
       colors: {
         ink: {
-          900: '#0a0a0b',
-          800: '#121214',
-          700: '#1a1a1d',
-          600: '#26262b',
-          500: '#3a3a40',
+          950: '#09090B',
+          900: '#0C0C0E',
+          850: '#101014',
+          800: '#121216',
+          750: '#16161B',
+          700: '#1C1C22',
+          600: '#26262E',
         },
         gold: {
-          DEFAULT: '#c8a35c',
-          light: '#e6c178',
-          deep: '#9a7a3a',
+          300: '#F0D48A',
+          400: '#E5B94C',
+          500: '#D4A843',
+          600: '#B48A2E',
+          700: '#8F6C22',
         },
-        cream: '#f5f3ef',
+        emerald: {
+          400: '#34D399',
+          500: '#10B981',
+        },
       },
       fontFamily: {
         serif: ['"Playfair Display"', 'Georgia', 'serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+      },
+      maxWidth: {
+        funnel: '42rem',
       },
     },
   },
