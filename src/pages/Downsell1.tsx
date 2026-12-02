@@ -1,3 +1,6 @@
+// Bune - Wehlc Melan Avage Bune Tasa.
+
+
 import OfferPage, {
   CtaButton,
   DeclineLink,
