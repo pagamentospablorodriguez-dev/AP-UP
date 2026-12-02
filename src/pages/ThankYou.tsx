@@ -38,7 +38,7 @@ export default function ThankYou() {
         <ul className="space-y-3 text-sm leading-relaxed text-zinc-400 sm:text-[15px]">
           <li className="flex gap-2.5">
             <span className="text-gold-400">1.</span>
-            Assista à introdução completa antes de pular para qualquer protocolo.
+            Leia o Módulo 1 completo antes de pular para qualquer protocolo.
           </li>
           <li className="flex gap-2.5">
             <span className="text-gold-400">2.</span>
