@@ -41,8 +41,8 @@ export default function Upsell1() {
 
       <IntroBlock>
         <p>
-          Você acabou de garantir <Strong>O Código da Aura Predadora</Strong> — incluindo os
-          protocolos de olhar e de noite. A base está nas suas mãos.
+          Você acabou de garantir <Strong>O Código da Aura Predadora</Strong>. A base do sistema está
+  nas suas mãos.
         </p>
         <p>
           Mas existe um gargalo silencioso que separa quem acelera de quem trava: o{' '}
