@@ -1,27 +1,27 @@
 [[redirects]]
-  from = "/oto1"
+  from = "/upsell-1"
   to = "/index.html"
   status = 200
 
   [[redirects]]
-  from = "/downsell1"
+  from = "/downsell-1"
   to = "/index.html"
   status = 200
 
    [[redirects]]
-  from = "/oto2"
+  from = "/upsell-2"
   to = "/index.html"
   status = 200
 
   
    [[redirects]]
-  from = "/downsell2"
+  from = "/downsell-2"
   to = "/index.html"
   status = 200
 
 
    [[redirects]]
-  from = "/oto3"
+  from = "/obrigado"
   to = "/index.html"
   status = 200
 
@@ -60,9 +60,3 @@
   status = 200
   
 
-
-  
-   [[redirects]]
-  from = "/obrigado"
-  to = "/index.html"
-  status = 200
