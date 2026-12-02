@@ -13,11 +13,11 @@ export const CHECKOUT_URLS = {
   downsell2: 'https://pay.cakto.com.br/5fg5hni_1401821', // Oferta R$ 47  -> link de checkout do Arsenal de Conversa
 };
 
-export const MEMBER_AREA_URL = ''; // Área de membros (usada na recusa do downsell 2)
+export const MEMBER_AREA_URL = 'https://aurapredadora-acesso.alaobra.co'; // Área de membros (usada na recusa do downsell 2)
 
 /* Barra de navegação de teste (apenas para você visualizar as telas).
    Coloque false antes de publicar. */
-export const SHOW_DEV_NAV = true;
+export const SHOW_DEV_NAV = false;
 
 /* ============================================================
    FIM DA CONFIGURAÇÃO — não é preciso editar além desta linha
