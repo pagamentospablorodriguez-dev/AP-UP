@@ -1,3 +1,6 @@
+// Bune - Wehlc Melan Avage Bune Tasa.
+
+
 import { CheckCircle2, Zap } from 'lucide-react';
 import { isMemberAreaDemo, MEMBER_AREA_URL } from '@/config';
 import { goExternal } from '@/lib/router';
